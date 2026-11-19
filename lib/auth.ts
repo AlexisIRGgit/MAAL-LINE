@@ -230,8 +230,9 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         token.avatarUrl = user.avatarUrl as string | null
       }
 
-      // Refresh user data from DB if firstName is missing (for existing sessions)
-      if (token.id && token.firstName === undefined) {
+      // Refresh user data from DB when the client calls update() (e.g. new profile photo)
+      // or when firstName is missing (for existing sessions)
+      if (token.id && (trigger === 'update' || token.firstName === undefined)) {
         const { prisma } = await import('./db')
         const dbUser = await prisma.user.findUnique({
           where: { id: token.id as string },
@@ -243,6 +244,11 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           token.avatarUrl = dbUser.avatarUrl
           token.role = dbUser.role
         }
+      }
+
+      // A base64 photo would bloat the session cookie on every request; show initials instead
+      if (typeof token.avatarUrl === 'string' && token.avatarUrl.startsWith('data:')) {
+        token.avatarUrl = null
       }
 
       return token

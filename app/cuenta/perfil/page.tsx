@@ -68,7 +68,7 @@ function readFileAsDataUrl(file: File): Promise<string> {
 }
 
 export default function ProfilePage() {
-  const { data: session } = useSession()
+  const { data: session, update: updateSession } = useSession()
   const router = useRouter()
   const [isLoading, setIsLoading] = useState(false)
   const [isLoadingProfile, setIsLoadingProfile] = useState(true)
@@ -150,8 +150,10 @@ export default function ProfilePage() {
         throw new Error(data.error || 'Error al subir imagen')
       }
 
-      setAvatarUrl(croppedDataUrl)
+      const data = await response.json()
+      setAvatarUrl(data.avatarUrl || croppedDataUrl)
       setCropImageSrc(null)
+      await updateSession()
       toast.success('Foto actualizada')
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Error al subir imagen'
@@ -167,6 +169,7 @@ export default function ProfilePage() {
       const response = await fetch('/api/account/avatar', { method: 'DELETE' })
       if (!response.ok) throw new Error('Error al eliminar foto')
       setAvatarUrl(null)
+      await updateSession()
       toast.success('Foto eliminada')
     } catch {
       toast.error('Error al eliminar foto')
