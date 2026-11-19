@@ -246,9 +246,10 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         }
       }
 
-      // A base64 photo would bloat the session cookie on every request; show initials instead
+      // A base64 photo would bloat the session cookie on every request; point to a route that serves it
       if (typeof token.avatarUrl === 'string' && token.avatarUrl.startsWith('data:')) {
-        token.avatarUrl = null
+        const photo = token.avatarUrl
+        token.avatarUrl = `/api/account/avatar/${token.id}?v=${photo.length}-${photo.slice(-12).replace(/[^a-zA-Z0-9]/g, '')}`
       }
 
       return token
