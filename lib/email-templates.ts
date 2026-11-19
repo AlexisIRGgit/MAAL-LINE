@@ -180,18 +180,71 @@ export function customerOrderShippedEmail(order: {
   }
 }
 
+/** Dark streetwear welcome email: logo header, textured hero, white CTA, industrial corner marks */
+function welcomeLayout(intro: string): string {
+  const mark = (text: string, align: 'left' | 'right', size: number) =>
+    `<td align="${align}" style="font-family:'Courier New',Courier,monospace;font-size:${size}px;line-height:1;color:#3a3a3a;letter-spacing:2px">${text}</td>`
+  return `<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="supported-color-schemes" content="dark">
+<title>Bienvenido a MAAL LINE</title>
+<style>
+body,table,td,a{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}
+table,td{mso-table-lspace:0pt;mso-table-rspace:0pt}
+img{-ms-interpolation-mode:bicubic;border:0;height:auto;line-height:100%;outline:none;text-decoration:none}
+body{margin:0!important;padding:0!important;width:100%!important;background-color:#000000!important}
+@media screen and (max-width:600px){
+.container{width:100%!important}
+.hero-title{font-size:26px!important;line-height:32px!important}
+.padding-mobile{padding-left:12px!important;padding-right:12px!important}
+}
+</style>
+</head>
+<body style="margin:0;padding:0;background-color:#000000;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+<span style="display:none;max-height:0;overflow:hidden;opacity:0">Tu cuenta ya está lista</span>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#000000" style="background-color:#000000;width:100%">
+<tr><td align="center" style="padding:24px 12px">
+<table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background-color:#080808;border:1px solid #1a1a1a">
+<tr><td align="center" bgcolor="#000000" style="background-color:#000000;padding:36px 20px 28px;border-bottom:1px solid #161616">
+<a href="${SITE_URL}" target="_blank" style="text-decoration:none"><img src="${SITE_URL}/images/email/logo-maal.png" alt="MAAL" width="170" style="display:block;width:170px;max-width:100%;height:auto;color:#ffffff;font-size:28px;font-weight:900;letter-spacing:4px"></a>
+</td></tr>
+<tr><td bgcolor="#090909" background="${SITE_URL}/images/email/textura.jpg" style="background-color:#090909;background-image:url('${SITE_URL}/images/email/textura.jpg');background-size:cover;background-position:center top;padding:20px 24px 24px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>${mark('[ ]', 'left', 16)}${mark('+', 'right', 18)}</tr></table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+<td align="center" class="padding-mobile" style="padding:36px 32px 0">
+<h1 class="hero-title" style="margin:0 0 18px;font-size:32px;line-height:38px;font-weight:900;color:#ffffff;text-transform:uppercase;letter-spacing:1px">¡Bienvenido al equipo!</h1>
+<p style="margin:0 0 40px;font-size:16px;line-height:25px;color:#b5b5b5">${intro}</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto"><tr>
+<td align="center" bgcolor="#ffffff" style="background-color:#ffffff;border-radius:6px">
+<a href="${SITE_URL}" target="_blank" style="display:inline-block;padding:16px 40px;font-size:15px;font-weight:800;color:#000000;text-decoration:none;text-transform:uppercase;letter-spacing:1px;border-radius:6px">Ver la tienda</a>
+</td></tr></table>
+</td></tr></table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="height:120px;font-size:0;line-height:0">&nbsp;</td></tr></table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+<td align="center" style="padding:0 16px 24px">
+<p style="margin:0 0 8px;font-size:13px;line-height:20px;color:#7a7a7a">Performance Gear &middot; Stock propio en Guadalajara</p>
+<p style="margin:0;font-size:13px;line-height:20px;color:#7a7a7a"><a href="${SITE_URL}" target="_blank" style="color:#999999;text-decoration:none">maalline.com</a>&nbsp;&middot;&nbsp;<a href="https://www.instagram.com/maallinemx/" target="_blank" style="color:#999999;text-decoration:none">@maallinemx</a></p>
+</td></tr></table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>${mark('L.', 'left', 15)}${mark('+', 'right', 18)}</tr></table>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>`
+}
+
 export function customerWelcomeEmail(firstName: string | null): EmailContent {
-  const greeting = firstName ? `¡Bienvenido, ${escapeHtml(firstName)}!` : '¡Bienvenido!'
+  const hello = firstName ? `Hola, ${escapeHtml(firstName)}. ` : ''
   return {
     subject: 'Bienvenido a MAAL LINE 🖤',
-    html: layout({
-      preheader: 'Tu cuenta ya está lista',
-      heading: greeting,
-      body:
-        p('Tu cuenta en MAAL LINE ya está lista. Desde ella puedes seguir tus pedidos, guardar tus direcciones y comprar más rápido.') +
-        p('Performance gear para entrenar duro: lifting straps y chalecos de running con stock propio en Guadalajara.') +
-        button('Ver la tienda', SITE_URL),
-    }),
-    text: `${firstName ? `¡Bienvenido, ${firstName}!` : '¡Bienvenido!'}\nTu cuenta en MAAL LINE ya está lista.\n\n${SITE_URL}`,
+    html: welcomeLayout(
+      `${hello}Tu cuenta en <strong style="color:#ffffff;font-weight:600">MAAL LINE</strong> ya está lista. Sigue tus pedidos, guarda tus direcciones y accede primero a cada drop.`,
+    ),
+    text: `¡Bienvenido al equipo${firstName ? `, ${firstName}` : ''}!\nTu cuenta en MAAL LINE ya está lista. Sigue tus pedidos, guarda tus direcciones y accede primero a cada drop.\n\nVer la tienda: ${SITE_URL}\n\nPerformance Gear · Stock propio en Guadalajara\nInstagram: @maallinemx`,
   }
 }
