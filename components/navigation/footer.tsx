@@ -20,7 +20,6 @@ const FOOTER_LINKS = [
 
 const MERCADITO_FOOTER_LINKS = [
   ...MERCADITO_TYPES.map(({ tag, label }) => ({ href: `${MERCADITO_PATH}?tipo=${tag}`, label })),
-  { href: '/coleccion', label: 'MAAL LINE' },
   { href: '/envios', label: 'Envíos' },
   { href: '/faq', label: 'FAQ' },
   { href: '/terminos', label: 'Términos' },
