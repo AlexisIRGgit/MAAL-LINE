@@ -94,7 +94,8 @@ export function Footer() {
             </a>
             {[
               { href: mercadito ? SOCIAL_LINKS.mercaditoInstagram : SOCIAL_LINKS.instagram, label: 'Instagram', icon: true },
-              { href: SOCIAL_LINKS.tiktok, label: 'TikTok', icon: false },
+              // TikTok is MAAL LINE's account; El Mercadito doesn't have one
+              ...(mercadito ? [] : [{ href: SOCIAL_LINKS.tiktok, label: 'TikTok', icon: false }]),
             ].map(({ href, label, icon }) => (
               <a
                 key={label}
