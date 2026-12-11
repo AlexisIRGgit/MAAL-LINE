@@ -34,7 +34,7 @@ function MaalLogoButton({ className }: { className?: string }) {
         aria-label="Conoce a MAAL LINE, la marca detrás de El Mercadito"
         aria-haspopup="dialog"
         className={cn(
-          'grid h-9 w-9 flex-shrink-0 place-items-center rounded-full border-[3px] border-black bg-white transition-transform hover:scale-105 active:scale-95',
+          'inline-flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full border-[3px] border-black bg-white transition-transform hover:scale-105 active:scale-95',
           className
         )}
       >

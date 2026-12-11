@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { Instagram, MapPin, ShieldCheck, Sparkles } from 'lucide-react'
+import { Instagram, MapPin, ShieldCheck } from 'lucide-react'
 import { CenterMorphModal } from '@/components/ui/center-morph-modal'
 import { SOCIAL_LINKS } from '@/lib/site'
 
@@ -21,7 +21,6 @@ export function VerifiedBadge({ className }: { className?: string }) {
 const FACTS = [
   { icon: ShieldCheck, text: 'Marca mexicana con pagos protegidos' },
   { icon: MapPin, text: 'Hecho y enviado desde Guadalajara' },
-  { icon: Sparkles, text: 'Drop 001 de camisas · próximamente' },
 ]
 
 /** Explains who MAAL LINE is and why it signs El Mercadito; opened from the MAAL button in the navbar */
