@@ -34,11 +34,16 @@ function MaalLogoButton({ className }: { className?: string }) {
         aria-label="Conoce a MAAL LINE, la marca detrás de El Mercadito"
         aria-haspopup="dialog"
         className={cn(
-          'inline-flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full border-[3px] border-black bg-white transition-transform hover:scale-105 active:scale-95',
+          'group inline-flex h-9 flex-shrink-0 items-center gap-2 rounded-full transition-transform active:scale-95',
           className
         )}
       >
-        <Image src="/images/logo-maal-negro.png" alt="" width={24} height={14} className="object-contain" />
+        <span className="inline-flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full border-[3px] border-black bg-white transition-transform group-hover:scale-105">
+          <Image src="/images/logo-maal-negro.png" alt="" width={24} height={14} className="object-contain" />
+        </span>
+        <span className="whitespace-nowrap text-xs font-bold tracking-wide text-black underline decoration-black/25 decoration-dotted underline-offset-4 group-hover:decoration-black">
+          ¿By MAAL?
+        </span>
       </button>
       <MaalAboutModal open={open} onClose={() => setOpen(false)} returnFocusRef={buttonRef} />
     </>
