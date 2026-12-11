@@ -37,6 +37,8 @@ const baseMetadata: Metadata = {
   description:
     'Equipo deportivo de alto rendimiento: lifting straps y chalecos de running e hidratación. Stock propio en Guadalajara, entrega el mismo día en GDL y de 2 a 5 días en todo México.',
   keywords: ['lifting straps', 'correas de levantamiento', 'chaleco de running', 'chaleco de hidratación', 'performance gear', 'equipo deportivo', 'guadalajara', 'mexico', 'maal line'],
+  // Business profile ownership check
+  other: { 'business-profile-verification': 'jKhBW02-VuqI80rK6nwsIJjmb8Cv_NedGljZ4K9_wZY' },
 }
 
 // The logo uploaded in Admin > Configuración > General doubles as the favicon
