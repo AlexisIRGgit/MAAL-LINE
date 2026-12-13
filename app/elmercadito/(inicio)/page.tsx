@@ -35,7 +35,7 @@ export default async function MercaditoPage({ searchParams }: Props) {
         <section className="border-b border-[#E5E7EB] bg-white">
           <div className="container mx-auto flex flex-col gap-6 px-4 py-10 md:flex-row md:items-center md:justify-between md:py-14">
             <div className="min-w-0">
-              <p className="font-cute text-sm font-semibold tracking-wide text-[#D6357D]">La marca hermana menor de MAAL</p>
+              <p className="font-cute text-sm font-semibold tracking-wide text-[#D6357D] dark:text-[#F88EBC]">La marca hermana menor de MAAL</p>
               <h1 className="mt-2 font-cute text-4xl font-bold text-[#111827] md:text-5xl">
                 El <span className="text-[#E8589C]">Mercadito</span> by MAAL
               </h1>

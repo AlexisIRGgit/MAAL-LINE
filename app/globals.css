@@ -1107,17 +1107,30 @@ html.dark .hover\:text-gray-800:hover { color: #E5E7EB; }
 
 /* ============================================
    EL MERCADITO BY MAAL
-   White and cute: same components as MAAL LINE, repainted while html[data-brand='mercadito'] is set
+   White and cute: same components as MAAL LINE, repainted while html[data-brand='mercadito'] is set.
+   Dark mode only swaps the variables: MAAL's dark blacks with the same pink.
    ============================================ */
 html[data-brand='mercadito'] {
   --mc-pink: #f88ebc; /* the logo */
-  --mc-strong: #d6357d; /* readable on white, with white text on it */
+  --mc-strong: #d6357d; /* filled buttons, with white text on it */
   --mc-strong-hover: #bd2a6b;
+  --mc-accent: var(--mc-strong); /* pink text and links */
+  --mc-bg: #fff;
   --mc-tint: #fff1f7;
   --mc-line: #f9e3ed;
   --mc-ink: #2d1f28;
   --mc-muted: #7a6672;
   --mc-faint: #b09aa7;
+}
+html.dark[data-brand='mercadito'] {
+  --mc-strong-hover: #e0468b;
+  --mc-accent: var(--mc-pink); /* #d6357d is too dim on black */
+  --mc-bg: #0e0f13;
+  --mc-tint: rgb(248 142 188 / 0.1);
+  --mc-line: #2b2329;
+  --mc-ink: #f7eef3;
+  --mc-muted: #b7a3af;
+  --mc-faint: #806f7a;
 }
 html[data-brand='mercadito'] ::selection { background: var(--mc-pink); color: #fff; }
 html[data-brand='mercadito'] body,
@@ -1126,7 +1139,7 @@ html[data-brand='mercadito'] .bg-\[\#F5F5F7\],
 html[data-brand='mercadito'] .bg-\[\#F7F7F8\],
 html[data-brand='mercadito'] .bg-fabric-white,
 html[data-brand='mercadito'] .bg-\[\#0A0A0A\],
-html[data-brand='mercadito'] .bg-\[\#111111\] { background-color: #fff; background-image: none; }
+html[data-brand='mercadito'] .bg-\[\#111111\] { background-color: var(--mc-bg); background-image: none; }
 html[data-brand='mercadito'] body { color: var(--mc-ink); }
 
 /* Text */
@@ -1144,16 +1157,23 @@ html[data-brand='mercadito'] .text-gray-400,
 html[data-brand='mercadito'] .text-\[\#E8E4D9\]\/50 { color: var(--mc-faint); }
 html[data-brand='mercadito'] .text-\[\#FF3D00\],
 html[data-brand='mercadito'] .text-\[\#FF6B35\],
-html[data-brand='mercadito'] .text-\[\#C9A962\] { color: var(--mc-strong); }
+html[data-brand='mercadito'] .text-\[\#C9A962\] { color: var(--mc-accent); }
 html[data-brand='mercadito'] .hover\:text-\[\#111827\]:hover,
 html[data-brand='mercadito'] .hover\:text-\[\#E8E4D9\]:hover,
-html[data-brand='mercadito'] .hover\:text-gray-900:hover { color: var(--mc-strong); }
+html[data-brand='mercadito'] .hover\:text-gray-900:hover { color: var(--mc-accent); }
 
 /* Filled buttons, badges and pills */
 html[data-brand='mercadito'] .bg-\[\#111827\],
 html[data-brand='mercadito'] .bg-\[\#FF3D00\],
 html[data-brand='mercadito'] .bg-\[\#E8E4D9\] { background-color: var(--mc-strong); }
 html[data-brand='mercadito'] .bg-\[\#E8E4D9\].text-\[\#0A0A0A\] { color: #fff; }
+/* MAAL's dark mode turns white text on these to black because they turn white there; pink keeps it white */
+html.dark[data-brand='mercadito'] .bg-\[\#111827\].text-white,
+html.dark[data-brand='mercadito'] .bg-\[\#111827\] .text-white,
+html.dark[data-brand='mercadito'] .hover\:bg-\[\#111827\]:hover.text-white,
+html.dark[data-brand='mercadito'] .bg-\[\#1F2937\].text-white,
+html.dark[data-brand='mercadito'] .bg-\[\#1F2937\] .text-white,
+html.dark[data-brand='mercadito'] .hover\:bg-\[\#1F2937\]:hover.text-white { color: #fff; }
 html[data-brand='mercadito'] .hover\:bg-\[\#1F2937\]:hover,
 html[data-brand='mercadito'] .hover\:bg-\[\#E63600\]:hover,
 html[data-brand='mercadito'] .hover\:bg-\[\#C9A962\]:hover { background-color: var(--mc-strong-hover); }

@@ -41,16 +41,16 @@ function MercaditoInstagramCard() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.6 }}
       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-      className="group container mx-auto mb-4 flex items-center gap-4 rounded-[1.75rem] border border-[#F9E3ED] bg-gradient-to-r from-[#FFF1F7] via-white to-[#FFF1F7] px-5 py-4 transition-colors hover:border-[#F88EBC] md:px-8"
+      className="group container mx-auto mb-4 flex items-center gap-4 rounded-[1.75rem] border border-[#F9E3ED] bg-gradient-to-r from-[#FFF1F7] via-white to-[#FFF1F7] px-5 py-4 transition-colors hover:border-[#F88EBC] dark:border-[#2B2329] dark:from-[#F88EBC]/10 dark:via-[#15171C] dark:to-[#F88EBC]/10 dark:hover:border-[#F88EBC]/60 md:px-8"
     >
       <span className="grid h-11 w-11 flex-shrink-0 place-items-center rounded-2xl bg-[radial-gradient(circle_at_30%_110%,#FDD56B_0%,#F77737_30%,#E1306C_55%,#833AB4_90%)] text-white shadow-[0_8px_20px_-8px_rgba(225,48,108,0.6)] transition-transform group-hover:-rotate-6 group-hover:scale-105">
         <Instagram className="h-5 w-5" />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-sm font-semibold text-[#2D1F28]">Síguenos en Instagram</span>
-        <span className="block truncate text-xs text-[#7A6672]"><span className="hidden sm:inline">Ahí salen primero las prendas nuevas · </span>{MERCADITO_INSTAGRAM_HANDLE}</span>
+        <span className="block text-sm font-semibold text-[#2D1F28] dark:text-[#F7EEF3]">Síguenos en Instagram</span>
+        <span className="block truncate text-xs text-[#7A6672] dark:text-[#B7A3AF]"><span className="hidden sm:inline">Ahí salen primero las prendas nuevas · </span>{MERCADITO_INSTAGRAM_HANDLE}</span>
       </span>
-      <span className="flex-shrink-0 rounded-full bg-[#D6357D] px-4 py-2 text-xs font-bold text-white transition-colors group-hover:bg-[#BD2A6B]">
+      <span className="flex-shrink-0 rounded-full bg-[#D6357D] px-4 py-2 text-xs font-bold text-white transition-colors group-hover:bg-[#BD2A6B] dark:group-hover:bg-[#E0468B]">
         Seguir
       </span>
     </motion.a>

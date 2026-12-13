@@ -33,8 +33,8 @@ export const brandHome = (brand: Brand) => (brand === 'mercadito' ? MERCADITO_PA
 export const productPath = (slug: string, brand: Brand) => (brand === 'mercadito' ? `${MERCADITO_PATH}/producto/${slug}` : `/producto/${slug}`)
 
 /**
- * Runs before the first paint so a reload never flashes the wrong store. Mirrors brandForPath and
- * also forces the light theme, because El Mercadito is always white.
+ * Runs before the first paint so a reload never flashes the wrong store. Mirrors brandForPath;
+ * the theme (light or dark) is next-themes' job and is shared by both stores.
  */
 export const BRAND_INIT_SCRIPT = `(function(){try{
 var p=location.pathname,m=function(b){return p===b||p.indexOf(b+'/')===0},s=${JSON.stringify(SHARED_PATHS)};
@@ -43,5 +43,5 @@ if(m(mc)){b='mercadito';localStorage.setItem(k,b)}
 else if(s.some(m)){b=localStorage.getItem(k)==='mercadito'?'mercadito':'maal'}
 else{b='maal';if(!m('/admin'))localStorage.removeItem(k)}
 var r=document.documentElement;
-if(b==='mercadito'){r.dataset.brand=b;r.classList.remove('dark');r.classList.add('light');r.style.colorScheme='light'}
+if(b==='mercadito')r.dataset.brand=b
 }catch(e){}})()`

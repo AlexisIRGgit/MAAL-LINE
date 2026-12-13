@@ -38,10 +38,10 @@ function MaalLogoButton({ className }: { className?: string }) {
           className
         )}
       >
-        <span className="inline-flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full border-[3px] border-black bg-white transition-transform group-hover:scale-105">
+        <span className="inline-flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full border-[3px] border-black bg-white transition-transform dark:border-white group-hover:scale-105">
           <Image src="/images/logo-maal-negro.png" alt="" width={24} height={14} className="object-contain" />
         </span>
-        <span className="whitespace-nowrap text-xs font-bold tracking-wide text-black underline decoration-black/25 decoration-dotted underline-offset-4 group-hover:decoration-black">
+        <span className="whitespace-nowrap text-xs font-bold tracking-wide text-black underline decoration-black/25 decoration-dotted underline-offset-4 group-hover:decoration-black dark:text-white dark:decoration-white/30 dark:group-hover:decoration-white">
           ¿By MAAL?
         </span>
       </button>

@@ -63,7 +63,7 @@ export default function RootLayout({
       <body className="bg-[#F9FAFB] text-[#111827] antialiased">
         <BrandProvider>
           <ThemeProvider>
-            {/* After next-themes' own script, so El Mercadito wins over a saved dark theme */}
+            {/* Marks El Mercadito before the first paint so a reload never flashes MAAL's colors */}
             <script dangerouslySetInnerHTML={{ __html: BRAND_INIT_SCRIPT }} />
             <SessionProvider>
               {children}

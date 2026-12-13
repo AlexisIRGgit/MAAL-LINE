@@ -31,12 +31,11 @@ function paintBrand(brand: Brand) {
   if (brand === 'mercadito') root.dataset.brand = 'mercadito'
   else delete root.dataset.brand
 
+  // Both stores share the saved theme
   let theme = 'light'
-  if (brand === 'maal') {
-    try {
-      theme = localStorage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light'
-    } catch {}
-  }
+  try {
+    theme = localStorage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light'
+  } catch {}
   root.classList.remove('light', 'dark')
   root.classList.add(theme)
   root.style.colorScheme = theme

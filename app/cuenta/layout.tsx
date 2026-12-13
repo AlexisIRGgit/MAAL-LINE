@@ -35,7 +35,7 @@ export default function AccountLayout({
   const { data: session } = useSession()
   const brand = useBrand()
   const home = brandHome(brand)
-  const storeName = brand === 'mercadito' ? <span className="font-cute text-[#D6357D]">El Mercadito</span> : 'MAAL LINE'
+  const storeName = brand === 'mercadito' ? <span className="font-cute text-[#D6357D] dark:text-[#F88EBC]">El Mercadito</span> : 'MAAL LINE'
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false)
   const userMenuRef = useRef<HTMLDivElement>(null)
